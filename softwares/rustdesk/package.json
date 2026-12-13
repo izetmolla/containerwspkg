@@ -1,6 +1,6 @@
 {
   "name": "RustDesk",
-  "details": "Install RustDesk remote desktop client with Desktop shortcuts for all users.",
+  "details": "Install RustDesk remote desktop client with a container-safe launcher that paints the window and Desktop shortcuts for all users.",
   "category": "Desktop",
   "sub_category": "Remote",
   "tags": [

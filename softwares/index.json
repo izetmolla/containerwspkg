@@ -139,18 +139,20 @@
       "is_active": true
     },
     {
-      "name": "Cursor",
-      "details": "Install Cursor AI code editor (deb preferred; AppImage extracted without FUSE) with a container-safe launcher and Desktop shortcuts for all users.",
+      "name": "Grok Build",
+      "details": "Install Grok Build (formerly Cursor): desktop agents window and editor. Uses the official .deb/.rpm when available, otherwise extracts the AppImage without FUSE. Container-safe launcher and Desktop shortcuts for all users.",
       "category": "Desktop",
       "sub_category": "Editors",
       "tags": [
-        "cursor",
+        "grok-build",
+        "grok",
         "ai",
         "editor",
         "ide",
         "desktop"
       ],
       "icon": "Sparkles",
+      "image": "https://www.google.com/s2/favicons?domain=grok.com&sz=128",
       "color": "#000000",
       "order": 7,
       "service_units": null,
@@ -214,7 +216,7 @@
     },
     {
       "name": "nvtop",
-      "details": "Universal GPU process monitor (htop for graphics). Works across NVIDIA, AMD, Intel, and other DRM GPUs — utilization, VRAM, and per-process use.",
+      "details": "Universal GPU process monitor (htop for graphics). Works across NVIDIA, AMD, Intel, and other DRM GPUs \u2014 utilization, VRAM, and per-process use.",
       "category": "Monitoring",
       "sub_category": "GPU",
       "tags": [
@@ -370,7 +372,7 @@
     },
     {
       "name": "RustDesk",
-      "details": "Install RustDesk remote desktop client with Desktop shortcuts for all users.",
+      "details": "Install RustDesk remote desktop client with a container-safe launcher that paints the window and Desktop shortcuts for all users.",
       "category": "Desktop",
       "sub_category": "Remote",
       "tags": [
@@ -429,7 +431,7 @@
     },
     {
       "name": "Homebrew",
-      "details": "The Package Manager for Everywhere — install Homebrew from https://brew.sh/ (macOS, Linux, WSL).",
+      "details": "The Package Manager for Everywhere \u2014 install Homebrew from https://brew.sh/ (macOS, Linux, WSL).",
       "category": "Development",
       "sub_category": "Package Managers",
       "tags": [
@@ -447,7 +449,7 @@
     },
     {
       "name": "certbot",
-      "details": "EFF Certbot — free automated HTTPS certificates from Let's Encrypt (https://certbot.eff.org/). Installs the certbot CLI; use with nginx/apache plugins or standalone/webroot as needed.",
+      "details": "EFF Certbot \u2014 free automated HTTPS certificates from Let's Encrypt (https://certbot.eff.org/). Installs the certbot CLI; use with nginx/apache plugins or standalone/webroot as needed.",
       "category": "Security",
       "sub_category": "Certificates",
       "tags": [
@@ -488,7 +490,7 @@
     },
     {
       "name": "minio-cli",
-      "details": "MinIO AIStor Client (mc) — S3-compatible object storage CLI.",
+      "details": "MinIO AIStor Client (mc) \u2014 S3-compatible object storage CLI.",
       "category": "Infrastructure",
       "sub_category": "Storage",
       "tags": [
@@ -507,7 +509,7 @@
     },
     {
       "name": "Claude AI CLI",
-      "details": "Anthropic Claude Code (Claude AI CLI) — agentic coding assistant for the terminal. Uses the official native installer with auto-updates.",
+      "details": "Anthropic Claude Code (Claude AI CLI) \u2014 agentic coding assistant for the terminal. Uses the official native installer with auto-updates.",
       "category": "Development",
       "sub_category": "AI Tools",
       "tags": [
@@ -526,20 +528,20 @@
       "is_active": true
     },
     {
-      "name": "Cursor CLI",
-      "details": "Cursor CLI (agent) — Cursor AI agent for the terminal. Uses the official installer; places agent on PATH via ~/.local/bin.",
+      "name": "Grok Build CLI",
+      "details": "Grok Build CLI (grok) \u2014 Grok Build agent for the terminal. Uses the official unified installer from https://x.ai/cli/unified/install.sh and places grok on PATH via ~/.local/bin.",
       "category": "Development",
       "sub_category": "AI Tools",
       "tags": [
-        "cursor",
+        "grok",
+        "grok-build",
         "cli",
         "agent",
         "ai",
-        "coding",
-        "cursor-agent"
+        "coding"
       ],
       "icon": "Terminal",
-      "image": "https://cdn.simpleicons.org/cursor/000000",
+      "image": "https://www.google.com/s2/favicons?domain=grok.com&sz=128",
       "color": "#000000",
       "order": 11,
       "service_units": null,
@@ -547,7 +549,7 @@
     },
     {
       "name": "Docker Client",
-      "details": "Install Docker Client only (docker CLI, Buildx, and Compose). Does not install or start dockerd — use with a remote Docker Engine via DOCKER_HOST.",
+      "details": "Install Docker Client only (docker CLI, Buildx, and Compose). Does not install or start dockerd \u2014 use with a remote Docker Engine via DOCKER_HOST.",
       "category": "Infrastructure",
       "sub_category": "Containers",
       "tags": [
@@ -588,7 +590,7 @@
     },
     {
       "name": "Cloudflare One Client",
-      "details": "Cloudflare One Client (formerly WARP) for Linux — installs from pkg.cloudflareclient.com, enables warp-svc, and documents warp-cli Zero Trust / consumer connect. https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/download/",
+      "details": "Cloudflare One Client (formerly WARP) for Linux \u2014 installs from pkg.cloudflareclient.com, enables warp-svc, and documents warp-cli Zero Trust / consumer connect. https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/download/",
       "category": "Networking",
       "sub_category": "VPN",
       "tags": [
@@ -615,7 +617,7 @@
     },
     {
       "name": "DeepSeek Harness",
-      "details": "DeepSeek Harness (dsh) — agent harness from source. Web UI on port 3080 on 127.0.0.1; systemd or background service. Upgrade pulls latest master, rebuilds, restarts.",
+      "details": "DeepSeek Harness (dsh) \u2014 agent harness from source. Web UI on port 3080 on 127.0.0.1; systemd or background service. Upgrade pulls latest master, rebuilds, restarts.",
       "category": "Development",
       "sub_category": "AI Tools",
       "tags": [
@@ -660,7 +662,7 @@
     },
     {
       "name": "NVM",
-      "details": "Install NVM (v0.42.0) — Node Version Manager — then Node.js LTS and pnpm. https://github.com/nvm-sh/nvm",
+      "details": "Install NVM (v0.42.0) \u2014 Node Version Manager \u2014 then Node.js LTS and pnpm. https://github.com/nvm-sh/nvm",
       "category": "Development",
       "sub_category": "Runtimes",
       "tags": [
@@ -680,7 +682,7 @@
     },
     {
       "name": "Make",
-      "details": "GNU Make — build automation tool for directing compilation from Makefiles.",
+      "details": "GNU Make \u2014 build automation tool for directing compilation from Makefiles.",
       "category": "Development",
       "sub_category": "Build Tools",
       "tags": [
@@ -713,6 +715,64 @@
       "image": "https://cdn.simpleicons.org/laravel/FF2D20",
       "color": "#FF2D20",
       "order": 4,
+      "service_units": null,
+      "is_active": true
+    },
+    {
+      "name": "Claude",
+      "details": "Anthropic Claude desktop app for Linux (Chat, Cowork, and Claude Code). Installs from the official apt repository on Debian/Ubuntu and a container-safe launcher with Desktop shortcuts for all users.",
+      "category": "Desktop",
+      "sub_category": "AI Tools",
+      "tags": [
+        "claude",
+        "anthropic",
+        "ai",
+        "desktop",
+        "claude-code"
+      ],
+      "icon": "Sparkles",
+      "image": "https://cdn.simpleicons.org/anthropic/D97757",
+      "color": "#D97757",
+      "order": 9,
+      "service_units": null,
+      "is_active": true
+    },
+    {
+      "name": "Codex",
+      "details": "OpenAI Codex desktop app for Linux (ChatGPT desktop preview). Installs the official .deb/.rpm and a container-safe launcher with Desktop shortcuts for all users.",
+      "category": "Desktop",
+      "sub_category": "AI Tools",
+      "tags": [
+        "codex",
+        "openai",
+        "chatgpt",
+        "ai",
+        "desktop",
+        "coding"
+      ],
+      "icon": "Bot",
+      "image": "https://cdn.simpleicons.org/openai/412991",
+      "color": "#412991",
+      "order": 12,
+      "service_units": null,
+      "is_active": true
+    },
+    {
+      "name": "Codex CLI",
+      "details": "OpenAI Codex CLI \u2014 coding agent for the terminal. Uses the official installer from https://chatgpt.com/codex/install.sh and places codex on PATH via ~/.local/bin.",
+      "category": "Development",
+      "sub_category": "AI Tools",
+      "tags": [
+        "codex",
+        "openai",
+        "cli",
+        "ai",
+        "coding"
+      ],
+      "icon": "Terminal",
+      "image": "https://cdn.simpleicons.org/openai/412991",
+      "color": "#412991",
+      "order": 13,
       "service_units": null,
       "is_active": true
     }

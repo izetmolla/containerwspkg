@@ -221,6 +221,57 @@ def latest_laravel() -> str:
         die("could not parse Laravel CLI APP_VERSION from install.sh")
     return m.group(1)
 
+def apt_packages_latest(url: str, package: str) -> str:
+    text = fetch_text(url)
+    versions = []
+    blocks = text.split("\n\n")
+    for block in blocks:
+        if re.search(rf"^Package:\s*{re.escape(package)}\s*$", block, re.M):
+            m = re.search(r"^Version:\s*(\S+)\s*$", block, re.M)
+            if m:
+                versions.append(m.group(1))
+    if not versions:
+        die(f"could not parse {package} version from {url}")
+    def key(ver: str):
+        parts = []
+        for piece in re.split(r"[^0-9]+", ver):
+            if piece:
+                parts.append(int(piece))
+        return parts
+    return max(versions, key=key)
+
+def latest_claude_desktop() -> str:
+    ver = apt_packages_latest(
+        "https://downloads.claude.ai/claude-desktop/apt/stable/dists/stable/main/binary-amd64/Packages",
+        "claude-desktop",
+    )
+    if not re.fullmatch(r"[0-9]+(?:\.[0-9]+)+", ver):
+        die(f"unexpected Claude desktop version: {ver!r}")
+    return ver
+
+def latest_claude_cli() -> str:
+    data = json.loads(fetch_text("https://registry.npmjs.org/@anthropic-ai/claude-code/latest"))
+    ver = str(data.get("version") or "").strip()
+    if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", ver):
+        die(f"unexpected Claude CLI version: {ver!r}")
+    return ver
+
+def latest_codex_desktop() -> str:
+    ver = apt_packages_latest(
+        "https://persistent.oaistatic.com/codex-app-prod/linux/deb/dists/stable/main/binary-amd64/Packages",
+        "chatgpt",
+    )
+    if not re.fullmatch(r"[0-9]+(?:\.[0-9]+)+", ver):
+        die(f"unexpected Codex desktop version: {ver!r}")
+    return ver
+
+def latest_codex_cli() -> str:
+    tag = github_latest("openai/codex")
+    tag = tag.removeprefix("rust-v").removeprefix("v")
+    if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", tag):
+        die(f"unexpected Codex CLI version: {tag!r}")
+    return tag
+
 def current_from_script(pkg: str, pattern: str, fallback: str = "") -> str:
     blob = script_blob(pkg)
     m = re.search(pattern, blob)
@@ -242,6 +293,10 @@ latest = {
     "react_native": latest_react_native(),
     "android_cmdline": latest_android_cmdline(),
     "laravel": latest_laravel(),
+    "claude_desktop": latest_claude_desktop(),
+    "claude_cli": latest_claude_cli(),
+    "codex_desktop": latest_codex_desktop(),
+    "codex_cli": latest_codex_cli(),
 }
 
 current = {
@@ -257,6 +312,10 @@ current = {
     "react_native": current_version("react-native-linux").replace("-linux-android", ""),
     "android_cmdline": current_from_script("react-native-linux", r"commandlinetools-linux-([0-9]+)_latest", ""),
     "laravel": current_version("laravel") if (SOFTWARES / "laravel" / "default" / "install.json").is_file() else "",
+    "claude_desktop": current_version("claude") if (SOFTWARES / "claude" / "default" / "install.json").is_file() else "",
+    "claude_cli": current_version("claude-ai-cli") if (SOFTWARES / "claude-ai-cli" / "default" / "install.json").is_file() else "",
+    "codex_desktop": current_version("codex") if (SOFTWARES / "codex" / "default" / "install.json").is_file() else "",
+    "codex_cli": current_version("codex-cli") if (SOFTWARES / "codex-cli" / "default" / "install.json").is_file() else "",
 }
 
 print()
@@ -266,6 +325,7 @@ changes = []
 for key in [
     "go", "bun", "nvm", "docker", "compose", "buildx", "rustdesk",
     "warp", "minio", "react_native", "android_cmdline", "laravel",
+    "claude_desktop", "claude_cli", "codex_desktop", "codex_cli",
 ]:
     cur = current.get(key) or "-"
     lat = latest[key]
@@ -306,6 +366,14 @@ add("softwares/react-native-linux/", f"{current['react_native']}-linux-android",
 add("softwares/react-native-linux/", current["android_cmdline"], latest["android_cmdline"])
 if current["laravel"]:
     add("softwares/laravel/", current["laravel"], latest["laravel"])
+if current["claude_desktop"]:
+    add("softwares/claude/", current["claude_desktop"], latest["claude_desktop"])
+if current["claude_cli"]:
+    add("softwares/claude-ai-cli/", current["claude_cli"], latest["claude_cli"])
+if current["codex_desktop"]:
+    add("softwares/codex/", current["codex_desktop"], latest["codex_desktop"])
+if current["codex_cli"]:
+    add("softwares/codex-cli/", current["codex_cli"], latest["codex_cli"])
 
 # Catalog copy that mentions pinned defaults.
 add("softwares/index.json", f"default {current['go']}", f"default {latest['go']}")

@@ -1,0 +1,20 @@
+{
+  "name": "Grok Build CLI",
+  "details": "Grok Build CLI (grok) \u2014 Grok Build agent for the terminal. Uses the official unified installer from https://x.ai/cli/unified/install.sh and places grok on PATH via ~/.local/bin.",
+  "category": "Development",
+  "sub_category": "AI Tools",
+  "tags": [
+    "grok",
+    "grok-build",
+    "cli",
+    "agent",
+    "ai",
+    "coding"
+  ],
+  "icon": "Terminal",
+  "image": "https://www.google.com/s2/favicons?domain=grok.com&sz=128",
+  "color": "#000000",
+  "order": 11,
+  "service_units": null,
+  "is_active": true
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Codex",
+  "details": "OpenAI Codex desktop app for Linux (ChatGPT desktop preview). Installs the official .deb/.rpm and a container-safe launcher with Desktop shortcuts for all users.",
+  "category": "Desktop",
+  "sub_category": "AI Tools",
+  "tags": [
+    "codex",
+    "openai",
+    "chatgpt",
+    "ai",
+    "desktop",
+    "coding"
+  ],
+  "icon": "Bot",
+  "image": "https://cdn.simpleicons.org/openai/412991",
+  "color": "#412991",
+  "order": 12,
+  "service_units": null,
+  "is_active": true
+}

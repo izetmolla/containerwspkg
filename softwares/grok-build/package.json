@@ -1,0 +1,20 @@
+{
+  "name": "Grok Build",
+  "details": "Install Grok Build (formerly Cursor): desktop agents window and editor. Uses the official .deb/.rpm when available, otherwise extracts the AppImage without FUSE. Container-safe launcher and Desktop shortcuts for all users.",
+  "category": "Desktop",
+  "sub_category": "Editors",
+  "tags": [
+    "grok-build",
+    "grok",
+    "ai",
+    "editor",
+    "ide",
+    "desktop"
+  ],
+  "icon": "Sparkles",
+  "image": "https://www.google.com/s2/favicons?domain=grok.com&sz=128",
+  "color": "#000000",
+  "order": 7,
+  "service_units": null,
+  "is_active": true
+}

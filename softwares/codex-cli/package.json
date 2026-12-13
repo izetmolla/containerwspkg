@@ -1,0 +1,19 @@
+{
+  "name": "Codex CLI",
+  "details": "OpenAI Codex CLI \u2014 coding agent for the terminal. Uses the official installer from https://chatgpt.com/codex/install.sh and places codex on PATH via ~/.local/bin.",
+  "category": "Development",
+  "sub_category": "AI Tools",
+  "tags": [
+    "codex",
+    "openai",
+    "cli",
+    "ai",
+    "coding"
+  ],
+  "icon": "Terminal",
+  "image": "https://cdn.simpleicons.org/openai/412991",
+  "color": "#412991",
+  "order": 13,
+  "service_units": null,
+  "is_active": true
+}

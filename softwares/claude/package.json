@@ -1,0 +1,19 @@
+{
+  "name": "Claude",
+  "details": "Anthropic Claude desktop app for Linux (Chat, Cowork, and Claude Code). Installs from the official apt repository on Debian/Ubuntu and a container-safe launcher with Desktop shortcuts for all users.",
+  "category": "Desktop",
+  "sub_category": "AI Tools",
+  "tags": [
+    "claude",
+    "anthropic",
+    "ai",
+    "desktop",
+    "claude-code"
+  ],
+  "icon": "Sparkles",
+  "image": "https://cdn.simpleicons.org/anthropic/D97757",
+  "color": "#D97757",
+  "order": 9,
+  "service_units": null,
+  "is_active": true
+}
