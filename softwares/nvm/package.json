@@ -1,6 +1,6 @@
 {
   "name": "NVM",
-  "details": "Install NVM (v0.41.0) — Node Version Manager — then Node.js LTS and pnpm. https://github.com/nvm-sh/nvm",
+  "details": "Install NVM (v0.42.0) — Node Version Manager — then Node.js LTS and pnpm. https://github.com/nvm-sh/nvm",
   "category": "Development",
   "sub_category": "Runtimes",
   "tags": [

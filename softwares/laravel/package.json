@@ -1,0 +1,19 @@
+{
+  "name": "Laravel",
+  "details": "Install the official Laravel CLI with curl -fsSL https://laravel.com/install.sh | sh. Create apps with laravel new.",
+  "category": "Development",
+  "sub_category": "Frameworks",
+  "tags": [
+    "laravel",
+    "php",
+    "cli",
+    "framework",
+    "composer"
+  ],
+  "icon": "Box",
+  "image": "https://cdn.simpleicons.org/laravel/FF2D20",
+  "color": "#FF2D20",
+  "order": 4,
+  "service_units": null,
+  "is_active": true
+}

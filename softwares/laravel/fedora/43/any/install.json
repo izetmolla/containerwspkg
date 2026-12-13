@@ -1,0 +1,18 @@
+{
+  "version": "0.5.5",
+  "is_latest": true,
+  "os": "linux",
+  "distro_id": "fedora",
+  "distro_version": "43",
+  "distro": "",
+  "arch": "any",
+  "platform": "",
+  "package_family": "dnf",
+  "kernel": "",
+  "virtualization": "",
+  "container_runtime": "",
+  "cloud_provider": "",
+  "install_script": "#!/bin/bash\n# Laravel CLI via the official installer:\n#   curl -fsSL https://laravel.com/install.sh | sh\nset -euo pipefail\n\nexport HOME=\"${HOME:-/root}\"\nexport USER=\"${USER:-root}\"\nmkdir -p \"$HOME\"\nexport DEBIAN_FRONTEND=noninteractive\nexport PATH=\"$HOME/.laravel/bin:/usr/local/bin:$PATH\"\n\necho \"==> Installing Laravel CLI\"\n\nif command -v apt-get >/dev/null 2>&1; then\n  apt-get update -y || true\n  apt-get install -y --no-install-recommends ca-certificates curl tar xz-utils || true\nelif command -v dnf >/dev/null 2>&1; then\n  dnf -y install ca-certificates curl tar xz || true\nelif command -v apk >/dev/null 2>&1; then\n  apk add --no-cache ca-certificates curl tar xz || true\nelif command -v pacman >/dev/null 2>&1; then\n  pacman -Sy --noconfirm ca-certificates curl tar xz || true\nfi\n\nif ! command -v curl >/dev/null 2>&1; then\n  echo \"ERROR: curl is required to install Laravel\" >&2\n  exit 1\nfi\n\ncurl -fsSL https://laravel.com/install.sh | sh\n\nexport PATH=\"$HOME/.laravel/bin:$PATH\"\nif [ -x \"$HOME/.laravel/bin/laravel\" ]; then\n  ln -sfn \"$HOME/.laravel/bin/laravel\" /usr/local/bin/laravel\nfi\n\ninstall -d -m 755 /etc/profile.d\ncat >/etc/profile.d/laravel.sh <<'EOF'\nexport PATH=\"$HOME/.laravel/bin:$PATH\"\nEOF\nchmod 644 /etc/profile.d/laravel.sh\n\nfor profile in \"$HOME/.bashrc\" \"$HOME/.profile\"; do\n  touch \"$profile\"\n  if ! grep -q '.laravel/bin' \"$profile\" 2>/dev/null; then\n    printf '\\n# Laravel CLI\\nexport PATH=\"$HOME/.laravel/bin:$PATH\"\\n' >> \"$profile\"\n  fi\ndone\n\nif ! command -v laravel >/dev/null 2>&1; then\n  echo \"ERROR: laravel binary not found after install\" >&2\n  exit 1\nfi\n\necho \"==> Laravel CLI installed: $(command -v laravel)\"\nlaravel --version 2>/dev/null || laravel -V 2>/dev/null || true\necho \"==> Create an app with: laravel new example-app\"\n",
+  "uninstall_script": "#!/bin/bash\nset -euo pipefail\nexport HOME=\"${HOME:-/root}\"\n\necho \"==> Removing Laravel CLI\"\nrm -rf \"$HOME/.laravel\"\nrm -f /usr/local/bin/laravel /etc/profile.d/laravel.sh 2>/dev/null || true\nfor f in \"$HOME/.bashrc\" \"$HOME/.profile\" /etc/profile; do\n  [ -f \"$f\" ] || continue\n  tmp=\"$(mktemp)\"\n  grep -vE 'Laravel CLI|\\.laravel/bin' \"$f\" > \"$tmp\" || true\n  mv \"$tmp\" \"$f\"\ndone\necho \"==> Laravel CLI fully removed\"\n",
+  "upgrade_script": "#!/bin/bash\nset -euo pipefail\nexport HOME=\"${HOME:-/root}\"\nexport PATH=\"$HOME/.laravel/bin:/usr/local/bin:$PATH\"\n\necho \"==> Upgrading Laravel CLI via official installer\"\ncurl -fsSL https://laravel.com/install.sh | sh\n\nexport PATH=\"$HOME/.laravel/bin:$PATH\"\nif [ -x \"$HOME/.laravel/bin/laravel\" ]; then\n  ln -sfn \"$HOME/.laravel/bin/laravel\" /usr/local/bin/laravel\nfi\n\necho \"==> $(command -v laravel)\"\nlaravel --version 2>/dev/null || laravel -V 2>/dev/null || true\n"
+}
