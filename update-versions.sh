@@ -79,8 +79,17 @@ def die(msg: str) -> None:
     print(f"[update-versions] error: {msg}", file=sys.stderr, flush=True)
     raise SystemExit(1)
 
+def request_headers(url: str) -> dict:
+    headers = {"User-Agent": UA, "Accept": "*/*"}
+    if "api.github.com" in url:
+        headers["Accept"] = "application/vnd.github+json"
+        token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+        if token:
+            headers["Authorization"] = f"Bearer {token}"
+    return headers
+
 def fetch(url: str, timeout: int = 90) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+    req = urllib.request.Request(url, headers=request_headers(url))
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             return resp.read()
@@ -344,6 +353,10 @@ if git diff --quiet && git diff --cached --quiet && [[ -z "$(git ls-files --othe
   log "no file changes to commit"
 else
   if [[ "${DO_COMMIT}" == true ]]; then
+    if ! git config user.name >/dev/null 2>&1 || ! git config user.email >/dev/null 2>&1; then
+      git config user.name "github-actions[bot]"
+      git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+    fi
     git add -A
     git status --short
     git commit -m "$(cat <<'EOF'
