@@ -79,9 +79,9 @@
       ],
       "can_control": true,
       "control_backend": "docker",
-      "start_command": "systemctl start docker.service",
-      "restart_command": "systemctl restart docker.service",
-      "stop_command": "systemctl stop docker.service",
+      "start_command": "/usr/local/lib/containerws/docker-service.sh start",
+      "restart_command": "/usr/local/lib/containerws/docker-service.sh restart",
+      "stop_command": "/usr/local/lib/containerws/docker-service.sh stop",
       "is_active": true
     },
     {
